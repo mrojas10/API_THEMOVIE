@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TMDB - Películas y Series</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo" id="logo-home">🎬 TMDB Movies</h1>
+            <nav class="nav">
+                <button class="nav-btn active" data-section="popular">🔥 Populares</button>
+                <button class="nav-btn" data-section="top-rated">⭐ Mejor Valoradas</button>
+                <button class="nav-btn" data-section="upcoming">📅 Próximamente</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Barra de búsqueda -->
+            <section class="search-section">
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        class="search-input" 
+                        placeholder="Buscar películas o series..."
+                        autocomplete="off"
+                    >
+                    <button id="search-btn" class="search-btn">🔍 Buscar</button>
+                    <button id="clear-search" class="clear-btn" style="display: none;">🗑️ Limpiar</button>
+                </div>
+            </section>
+
+            <!-- Mensaje de carga -->
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Cargando...</p>
+            </div>
+
+            <!-- Mensaje de error -->
+            <div id="error-message" class="error-message" style="display: none;"></div>
+
+            <!-- Contenedor de resultados -->
+            <section id="content-section" class="content-section">
+                <h2 id="section-title" class="section-title">Películas Populares</h2>
+                <div id="movies-container" class="movies-grid">
+                    <!-- Las películas se insertarán aquí dinámicamente -->
+                </div>
+            </section>
+
+            <!-- Paginación -->
+            <div id="pagination" class="pagination" style="display: none;">
+                <button id="prev-page" class="page-btn">← Anterior</button>
+                <span id="page-info" class="page-info">Página 1</span>
+                <button id="next-page" class="page-btn">Siguiente →</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para detalles de película -->
+    <div id="movie-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-body" class="modal-body">
+                <!-- El contenido del modal se insertará aquí -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Datos proporcionados por <a href="https://www.themoviedb.org/" target="_blank">The Movie Database (TMDB)</a></p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="../controlador/app.js"></script>
+</body>
+</html>
+
